@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface UserService {
     public UserDTO getUserById(Long id);
-    public List<User> getAllUsers();
+    public List<UserDTO> getAllUsers();
     public UserDTO saveUser(UserDTO userDTO);
     public void deleteUserById(Long id);
 }

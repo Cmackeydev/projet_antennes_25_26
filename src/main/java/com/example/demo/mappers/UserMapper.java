@@ -4,6 +4,8 @@ import com.example.demo.dtos.UserDTO;
 import com.example.demo.entities.User;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class UserMapper {
 
@@ -11,9 +13,6 @@ public class UserMapper {
     {
         return new UserDTO(user.getId(), user.getUsername(), user.getFirstName(),
                 user.getDob(), user.getMessageList());
-
-//        UserDTO userDTO = new UserDTO();
-//        userDTO.setId(user.getId());
     }
 
     public User toUser(UserDTO userDTO)
@@ -25,5 +24,9 @@ public class UserMapper {
                 .dob(userDTO.getDob())
                 .messageList(userDTO.getMessageList())
                 .build();
+    }
+
+    public List<UserDTO> userDTOList(List<User> users) {
+        return users.stream().map(this::toUserDTO).toList();
     }
 }

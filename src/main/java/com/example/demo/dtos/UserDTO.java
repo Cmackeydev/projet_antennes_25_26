@@ -17,3 +17,10 @@ public class UserDTO {
     private Date dob;
     List<Message> messageList;
 }
+/***
+ * {
+ *     "username":"test",
+ *     "firstName":"testFirstname",
+ *     "dob":
+ * }
+ */

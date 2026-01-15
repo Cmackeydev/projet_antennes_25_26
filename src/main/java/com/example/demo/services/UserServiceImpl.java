@@ -2,11 +2,10 @@ package com.example.demo.services;
 
 import com.example.demo.dtos.UserDTO;
 import com.example.demo.entities.User;
-import com.example.demo.mappers.UserMapper;
+import com.example.demo.mappers.UserMapStruct;
 import com.example.demo.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import tools.jackson.databind.cfg.MapperBuilder;
 
 import java.util.List;
 
@@ -14,14 +13,12 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-    private final UserMapper userMapper;
-    private final MapperBuilder mapperBuilder;
+    private final UserMapStruct userMapStruct;
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper, MapperBuilder mapperBuilder) {
+    public UserServiceImpl(UserRepository userRepository, UserMapStruct userMapStruct) {
         this.userRepository = userRepository;
-        this.userMapper = userMapper;
-        this.mapperBuilder = mapperBuilder;
+        this.userMapStruct = userMapStruct;
     }
 
     // CRUD
@@ -30,22 +27,23 @@ public class UserServiceImpl implements UserService {
     public UserDTO getUserById(Long id)
     {
         User user = userRepository.findById(id).orElse(null);
-        return userMapper.toUserDTO(user);
+        return userMapStruct.toUserDTO(user);
     }
 
 
     // READ Collection
-    public List<User> getAllUsers()
+    public List<UserDTO> getAllUsers()
     {
-        return (List<User>) userRepository.findAll();
+        List<User> userList = (List<User>) userRepository.findAll();
+        return userMapStruct.toUserDTOList(userList);
     }
 
     // SAVE
     public UserDTO saveUser(UserDTO userDTO)
     {
-        User user = userMapper.toUser(userDTO);
+        User user = userMapStruct.toUser(userDTO);
         user = userRepository.save(user);
-        return userMapper.toUserDTO(user);
+        return userMapStruct.toUserDTO(user);
     }
 
     // DELETE

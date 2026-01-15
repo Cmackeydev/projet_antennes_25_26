@@ -21,14 +21,27 @@ public class Demo1Application {
     CommandLineRunner commandLineRunner(UserRepository userRepository, MessageRepository messageRepository)
     {
         return args -> {
-//            User user1 = new User(null,"Bobby","Bob",new Date(),null,null,null);
-            User userInstance = User.builder()
+            User u1 = User.builder()
                     .username("Bobby")
                     .password("123456")
                     .firstName("Bob")
                     .dob(new Date())
                     .build();
-            userRepository.save(userInstance);
+            userRepository.save(u1);
+            User u2 = User.builder()
+                    .username("Alis")
+                    .password("123456")
+                    .firstName("Alice")
+                    .dob(new Date())
+                    .build();
+            userRepository.save(u2);
+            User u3 = User.builder()
+                    .username("Chacha")
+                    .password("123456")
+                    .firstName("Charly")
+                    .dob(new Date())
+                    .build();
+            userRepository.save(u3);
         };
     }
 }
